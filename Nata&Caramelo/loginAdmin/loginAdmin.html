@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Nata&Caramelo</title>
+    <link rel="stylesheet" href="loginAdmin.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="header">
+                <img src="../images/logoLogin.png" alt="Logo Nata&Caramelo" class="logo-img">
+                <p>Acceso Administrador</p>
+            </div>
+            <form class="login-form" autocomplete="on" novalidate>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="admin@correo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" name="password" placeholder="Contraseña" required minlength="6">
+                </div>
+                <button type="submit" class="btn-login">Iniciar Sesión</button>
+                <div id="login-message" class="form-message" aria-live="polite"></div>
+            </form>
+            <div class="footer-text">
+                <p>© 2026 Heladería N&C. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </div>
+    <script src="loginAdmin.js"></script>
+</body>
+</html>

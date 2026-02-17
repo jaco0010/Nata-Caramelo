@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Admin</title>
+    <link rel="stylesheet" href="registroAdmin.css">
+</head>
+<body>
+    
+
+
+
+        <link rel="stylesheet" href="registroAdmin.css">
+    
+    <script src="registroAdmin.js"></script>
+        <main class="page">
+            <section class="container">
+                <div class="form-container">
+                    <h3>Registro de Administrador</h3>
+                    <form id="adminForm" class="form-admin" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre completo</label>
+                                <input type="text" id="name" name="name" required placeholder="Ej. Juan Pérez">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Teléfono (opcional)</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(+34) 600 000 000">
+                            </div>
+                            <div class="form-group">
+                                <label for="role">Rol</label>
+                                <select id="role" name="role">
+                                    <option value="administrador">Administrador</option>
+                                    <option value="editor">Editor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password">Contraseña</label>
+                                <input type="password" id="password" name="password" required minlength="6" placeholder="Mínimo 6 caracteres">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirmar contraseña</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" placeholder="Repite la contraseña">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-submit">Registrar admin</button>
+                            <button type="button" id="cancelBtn" class="btn-cancel">Limpiar</button>
+                        </div>
+
+                        <div class="link-admin">
+                            <p>ya tienes cuenta de administrador? <a href="">inicia sesion aqui</a></p>
+                        </div>
+
+                        <div id="message" class="form-message" aria-live="polite"></div>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <script src="registroAdmin.js"></script>

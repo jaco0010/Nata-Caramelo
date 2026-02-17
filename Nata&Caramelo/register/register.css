@@ -1,0 +1,208 @@
+:root {
+    --cyan: #00D9FF;
+    --rosado-pastel: #FFB3D9;
+    --morado-pastel: #D4A5E0;
+    --blanco: #FFFFFF;
+    --gris-oscuro: #333333;
+    --gris-claro: #F5F5F5;
+    --morado: #9c1ea2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--rosado-pastel) 50%, var(--morado-pastel) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-wrapper {
+    background: var(--blanco);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(255, 0, 200, 0.493);
+    padding: 30px;
+    width: 100%;
+    max-width: 450px;
+    animation: slideIn 0.6s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: var(--morado-pastel);
+    font-size: 28px;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.header p {
+    color: var(--morado);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: var(--gris-oscuro);
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 13px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="password"] {
+    padding: 11px 12px;
+    border: 2px solid #ff00f256;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    background-color: var(--gris-claro);
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="tel"]:focus,
+.form-group input[type="password"]:focus {
+    outline: none;
+    border-color: var(--cyan);
+    background-color: var(--blanco);
+    box-shadow: 0 0 10px rgba(0, 217, 255, 0.3);
+}
+
+.form-group input::placeholder {
+    color: #BDBDBD;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    font-size: 12px;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.terms label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin: 0;
+    color: var(--gris-oscuro);
+    font-weight: 500;
+    gap: 6px;
+}
+
+.terms input[type="checkbox"] {
+    cursor: pointer;
+    accent-color: var(--cyan);
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.terms a {
+    color: var(--rosado-pastel);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.terms a:hover {
+    text-decoration: underline;
+}
+
+.btn-register {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--cyan) 0%, var(--rosado-pastel) 50%, var(--morado-pastel) 100%);
+    color: var(--blanco);
+    margin-top: 8px;
+    box-shadow: 0 4px 15px rgba(0, 217, 255, 0.404);
+}
+
+.btn-register:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 217, 255, 0.4);
+}
+
+.btn-register:active {
+    transform: translateY(-1px);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #E0E0E0;
+}
+
+.login-link p {
+    color: var(--morado);
+    font-size: 12px;
+}
+
+.login-link a {
+    color: var(--morado-pastel);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: var(--rosado-pastel);
+}
+
+.footer-text {
+    text-align: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #E0E0E0;
+}
+
+.footer-text p {
+    color: #999;
+    font-size: 11px;
+}

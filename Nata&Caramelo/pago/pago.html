@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pago - Nata&Caramelo</title>
+    <link rel="stylesheet" href="pago.css">
+</head>
+<body>
+    <div class="pago-container">
+        <h2>Proceder al Pago</h2>
+        <div class="resumen-carrito" id="resumen-carrito">
+            <h3>Resumen del Carrito</h3>
+            <ul id="lista-carrito"></ul>
+            <div class="total" id="total-pago">Total: $0</div>
+        </div>
+        <form class="form-pago" id="form-pago">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+            <label for="direccion">Dirección de entrega</label>
+            <input type="text" id="direccion" name="direccion" required placeholder="Dirección">
+            <label for="metodo">Método de pago</label>
+            <input type="text" id="metodo" name="metodo" required placeholder="Ej. Efectivo, tarjeta...">
+            <button type="submit" class="btn-pagar">Confirmar Pago</button>
+            <div class="mensaje-pago" id="mensaje-pago"></div>
+        </form>
+    </div>
+    <script src="pago.js"></script>
+</body>
+</html>

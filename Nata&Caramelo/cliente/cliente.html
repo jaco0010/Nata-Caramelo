@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heladería N&C - Inicio</title>
+    <link rel="stylesheet" href="cliente.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <img src="/Nata&Caramelo/images/logoLogin.png" alt="Heladería N&C" class="logo-img">
+                <p id="slogan">Dulce Como Tú</p>
+            </div>
+
+            <div class="nav-center">
+                <input type="text" id="search-productos" class="search-input" placeholder="Busca tu helado favorito...">
+            </div>
+
+            <div class="nav-right">
+                <button class="btn-filtro" id="btn-filtro">
+                    🔽 Filtrar
+                </button>
+                <button class="btn-carrito" id="btn-carrito-toggle">
+                    🛒 Carrito <span class="carrito-contador" id="carrito-contador">0</span>
+                </button>
+
+                <div class="links">
+                <a href="/Nata&Caramelo/register/register.html">Registrate</a>
+                <a href="/Nata&Caramelo/login/login.html">Inicia sesion</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="filtro-menu" class="filtro-menu">
+        <h4>Filtrar por Categoría</h4>
+        <div class="filtro-opciones">
+            <button class="filtro-btn active" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="helado">🍨 Helados</button>
+            <button class="filtro-btn" data-filtro="paleta">🍭 Paletas</button>
+            <button class="filtro-btn" data-filtro="batido">🥤 Batidos</button>
+            <button class="filtro-btn" data-filtro="postre">🍰 Postres</button>
+            <button class="filtro-btn" data-filtro="bebida">🧃 Bebidas</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <section class="productos-section">
+            <div class="header-section">
+                <h2>Nuestros Productos</h2>
+                <p>Descubre nuestro delicioso menú</p>
+            </div>
+
+            <div id="productos-grid" class="productos-grid">
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/heladoDeVainilla.jpg" alt="Helado Vainilla">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">HELADO</div>
+                        <h3 class="producto-nombre">Helado Vainilla</h3>
+                        <p class="producto-descripcion">Helado de vainilla cremoso</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 3.500</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/HeladoDeChocolate.jpg" alt="Helado Chocolate">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">HELADO</div>
+                        <h3 class="producto-nombre">Helado Chocolate</h3>
+                        <p class="producto-descripcion">Helado de chocolate oscuro</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 3.500</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/paletaDeFresa.jpeg" alt="Paleta de Fresa">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">PALETA</div>
+                        <h3 class="producto-nombre">Paleta de Fresa</h3>
+                        <p class="producto-descripcion">Paleta congelada de fresa</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 4.000</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/malteada.jpeg" alt="Malteadas">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">BATIDO</div>
+                        <h3 class="producto-nombre">Malteadas</h3>
+                        <p class="producto-descripcion">Batido de helado de tu sabor preferido</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 12.000</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/tiramisu.jpeg" alt="Postre de Tiramisú">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">POSTRE</div>
+                        <h3 class="producto-nombre">Postre de Tiramisú</h3>
+                        <p class="producto-descripcion">Postre italiano tradicional</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 15.000</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen">
+                        <img src="/Nata&Caramelo/images/limonada.jpeg" alt="Limonada">
+                    </div>
+                    <div class="producto-info">
+                        <div class="producto-categoria">BEBIDA</div>
+                        <h3 class="producto-nombre">Limonada</h3>
+                        <p class="producto-descripcion">Limonada fresca casera</p>
+                        <div class="producto-footer">
+                            <span class="producto-precio">COP 7.000</span>
+                            <button class="btn-agregar">➕</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+
+        </section>
+
+        <aside id="carrito-sidebar" class="carrito-sidebar">
+            <div class="carrito-header">
+                <h3>🛒 Tu Carrito</h3>
+                <button class="close-carrito">&times;</button>
+            </div>
+
+            <div id="carrito-items" class="carrito-items">
+                <p class="carrito-vacio">Tu carrito está vacío</p>
+            </div>
+
+            <div class="carrito-resumen">
+                <div class="resumen-fila">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">COP 0</span>
+                </div>
+                <div class="resumen-fila">
+                    <span>Descuento (10%):</span>
+                    <span id="descuento">-COP 0</span>
+                </div>
+                <div class="resumen-fila total">
+                    <span>Total:</span>
+                    <span id="total">COP 0</span>
+                </div>
+            </div>
+
+            <div class="carrito-acciones">
+                <button id="btn-continuar-comprando" class="btn-continuar">
+                    Continuar Comprando
+                </button>
+
+                <button id="btn-proceder-pago" class="btn-pago" disabled>
+                 <a href="/Nata&Caramelo/pago/pago.html"> 💳 Proceder al Pago </a> 
+                </button>
+                <button id="btn-vaciar-carrito" class="btn-vaciar">
+                    🗑️ Vaciar Carrito
+                </button>
+            </div>
+        </aside>
+
+        <div id="carrito-overlay" class="carrito-overlay"></div>
+    </div>
+
+    <div id="modal-producto" class="modal-producto">
+        <div class="modal-contenido">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <div class="modal-imagen">
+                    <img id="modal-img" src="" alt="Producto">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-nombre"></h2>
+                    <p id="modal-categoria" class="modal-categoria"></p>
+                    <p id="modal-descripcion" class="modal-descripcion"></p>
+                    <div class="modal-precio">
+                        <span id="modal-precio-valor"></span>
+                    </div>
+                    <div class="modal-stock">
+                        Stock disponible: <span id="modal-stock"></span>
+                    </div>
+                    <div class="modal-cantidad">
+                        <label>Cantidad:</label>
+                        <div class="cantidad-controls">
+                            <button class="cantidad-btn" id="cantidad-menos">−</button>
+                            <input type="number" id="cantidad-input" value="1" min="1">
+                            <button class="cantidad-btn" id="cantidad-mas">+</button>
+                        </div>
+                    </div>
+                    <button id="btn-agregar-modal" class="btn-agregar">
+                        ➕ Agregar al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificacion" class="notificacion"></div>
+    <script src="cliente.js"></script>
+    <script src="utils.js"></script>
+
+</body>
+
+</html>

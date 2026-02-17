@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-Heladería N&C</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <h1>Admin</h1>
+                <img src="../images/logoLogin.png" alt="Heladería N&C" class="logo-img">
+                <p>Panel de Control</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="dashboard">
+                    📊 Dashboard
+                </button>
+                <button class="nav-btn" data-tab="productos">
+                    ➕ Agregar Productos
+                </button>
+                <button class="nav-btn" data-tab="precios">
+                    💰 Cambiar Precios
+                </button>
+                <button class="nav-btn" data-tab="inventario">
+                    📦 Inventario
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/Nata&Caramelo/register/register.html"
+                <button class="btn-logout">🚪 Cerrar Sesión</button>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="admin-header">
+                <h2 id="page-title">Dashboard</h2>
+                <div class="user-info">
+                    <span>Bienvenido, Administrador</span>
+                    <div class="avatar">👤</div>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <section id="dashboard" class="tab-content active">
+                    <div class="dashboard-stats">
+                        <div class="stat-card-wrapper">
+                            <div class="stat-card" data-menu="productos">
+                                <div class="stat-icon">📊</div>
+                                <div class="stat-info">
+                                    <h3>Total de Productos</h3>
+                                    <p class="stat-number" id="total-productos">12</p>
+                                </div>
+                            </div>
+                            <div id="menu-productos" class="dashboard-dropdown">
+                                <div id="contenido-productos"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card-wrapper">
+                            <div class="stat-card" data-menu="ingresos">
+                                <div class="stat-icon">💰</div>
+                                <div class="stat-info">
+                                    <h3>Ingresos Últimos 3 Días</h3>
+                                    <p class="stat-number">COP 1.250.000</p>
+                                </div>
+                            </div>
+                            <div id="menu-ingresos" class="dashboard-dropdown">
+                                <div id="contenido-ingresos"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card-wrapper">
+                            <div class="stat-card" data-menu="clientes">
+                                <div class="stat-icon">👥</div>
+                                <div class="stat-info">
+                                    <h3>Clientes Nuevos</h3>
+                                    <p class="stat-number">8</p>
+                                </div>
+                            </div>
+                            <div id="menu-clientes" class="dashboard-dropdown">
+                                <div id="contenido-clientes"></div>
+                            </div>
+                        </div>
+                        <div class="stat-card-wrapper">
+                            <div class="stat-card" data-menu="calificacion">
+                                <div class="stat-icon">⭐</div>
+                                <div class="stat-info">
+                                    <h3>Calificación</h3>
+                                    <p class="stat-number">4.8/5</p>
+                                </div>
+                            </div>
+                            <div id="menu-calificacion" class="dashboard-dropdown">
+                                <div id="contenido-calificacion"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-section">
+                        <h3>Productos Recientes</h3>
+                        <div id="recent-products" class="products-grid">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="productos" class="tab-content">
+                    <div class="form-container">
+                        <h3>Agregar Nuevo Producto</h3>
+                        <form id="form-agregar-producto" class="form-producto">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nombre-producto">Nombre del Producto *</label>
+                                    <input 
+                                        type="text" 
+                                        id="nombre-producto" 
+                                        placeholder="Ej: Helado de Vainilla"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="categoria-producto">Categoría *</label>
+                                    <select id="categoria-producto" required>
+                                        <option value="">Selecciona una categoría</option>
+                                        <option value="helado">Helado</option>
+                                        <option value="paleta">Paleta</option>
+                                        <option value="batido">Batido</option>
+                                        <option value="postre">Postre</option>
+                                        <option value="bebida">Bebida</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="precio-producto">Precio (COP) *</label>
+                                    <input 
+                                        type="number" 
+                                        id="precio-producto" 
+                                        placeholder="0"
+                                        step="1"
+                                        min="0"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cantidad-producto">Cantidad en Stock *</label>
+                                    <input 
+                                        type="number" 
+                                        id="cantidad-producto" 
+                                        placeholder="0"
+                                        min="0"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="descripcion-producto">Descripción</label>
+                                <textarea 
+                                    id="descripcion-producto" 
+                                    placeholder="Describe el producto (sabores, ingredientes, etc.)"
+                                    rows="4"
+                                ></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="imagen-producto">URL de Imagen</label>
+                                <input 
+                                    type="text" 
+                                    id="imagen-producto" 
+                                    placeholder="https://ejemplo.com/imagen.jpg"
+                                >
+                            </div>
+
+                            <button type="submit" class="btn-submit">✅ Agregar Producto</button>
+                        </form>
+                    </div>
+
+                    <div class="products-list">
+                        <h3>Lista de Productos</h3>
+                        <table id="tabla-productos" class="tabla-productos">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-productos">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="precios" class="tab-content">
+                    <div class="precios-container">
+                        <h3>Gestión de Precios</h3>
+                        
+                        <div class="search-bar">
+                            <input 
+                                type="text" 
+                                id="buscar-producto-precio" 
+                                placeholder="Busca un producto por nombre..."
+                                class="search-input"
+                            >
+                        </div>
+
+                        <div id="tabla-precios-container" class="tabla-precios-container">
+                            <table class="tabla-precios">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Precio Actual</th>
+                                        <th>Nuevo Precio</th>
+                                        <th>% Cambio</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-precios">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="inventario" class="tab-content">
+                    <div class="inventario-container">
+                        <h3>Gestión de Inventario</h3>
+                        
+                        <div class="search-bar">
+                            <input 
+                                type="text" 
+                                id="buscar-producto-inv" 
+                                placeholder="Busca un producto por nombre..."
+                                class="search-input"
+                            >
+                        </div>
+
+                        <table class="tabla-inventario">
+                            <thead>
+                                <tr>
+                                    <th>Producto</th>
+                                    <th>Stock Actual</th>
+                                    <th>Nuevo Stock</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-inventario">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-editar" class="modal">
+                <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Editar Producto</h3>
+            <form id="form-editar-producto" class="form-producto">
+                <div class="form-group">
+                    <label for="editar-nombre">Nombre</label>
+                    <input type="text" id="editar-nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="editar-precio">Precio</label>
+                            <input type="number" id="editar-precio" step="1" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="editar-stock">Stock</label>
+                    <input type="number" id="editar-stock" min="0" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Guardar Cambios</button>
+                    <button type="button" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+    <script src="utils.js"></script>
+</body>
+</html>
