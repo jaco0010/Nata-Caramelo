@@ -245,13 +245,13 @@ const iniciarPanelAdmin = () => {
             const stock = parseInt(document.querySelector('#cantidad-producto')?.value || 0, 10);
             const descripcion = document.querySelector('#descripcion-producto')?.value?.trim() || '';
             let imagen = document.querySelector('#imagen-producto')?.value?.trim() || '';
-            // normalize image path to be relative from admin (../images/filename)
+           
             if (imagen) {
                 if (imagen.startsWith('/Nata&Caramelo/images/')) imagen = imagen.replace('/Nata&Caramelo/images/', '../images/');
                 else if (imagen.startsWith('Nata&Caramelo/images/')) imagen = '../' + imagen.replace('Nata&Caramelo/images/', 'images/');
                 else if (imagen.startsWith('/images/')) imagen = imagen.replace('/images/', '../images/');
                 else if (imagen.startsWith('images/')) imagen = '../' + imagen;
-                else if (!imagen.includes('/')) imagen = '../images/' + imagen; // filename only
+                else if (!imagen.includes('/')) imagen = '../images/' + imagen; 
             }
 
             if (!nombre || !categoria || isNaN(precio)) {

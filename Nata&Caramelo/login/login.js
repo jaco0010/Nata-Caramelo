@@ -78,20 +78,24 @@ const manejarLogin = e => {
     const password = INPUT_PASSWORD.value;
     let users = [];
     try {
-        users = JSON.parse(localStorage.getItem('natacaramelo_users') || '[]');
+        users = JSON.parse(localStorage.getItem('usuarios') || '[]');
+        console.log(users)
     } catch (err) {
         users = [];
     }
     const user = users.find(u => u.email === email && u.password === password);
     if (!user) {
         mostrarError(INPUT_EMAIL, 'Credenciales incorrectas o usuario no existe');
+        console.log(users)
         return;
-    }
-    mostrarSuccess('¡Bienvenido, ' + user.name + '!');
+    } 
+    mostrarSuccess('¡Bienvenido, ' + user.nombre + '!');
     setTimeout(() => {
         window.location.href = '../cliente/cliente.html';
     }, 1200);
 };
+
+
 
 
 const manejarForgot = e => {
